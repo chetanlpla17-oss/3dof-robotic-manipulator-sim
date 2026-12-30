@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<robot name="robot_3dof">
+
+  <!-- Base Link (height = 0.30 m) -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.30"/>
+      </geometry>
+      <material name="dark_grey">
+        <color rgba="0.25 0.25 0.25 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Joint 1: Base Yaw (Z-axis) -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="50" velocity="3.0"/>
+  </joint>
+
+  <!-- Link 1: Shoulder Hub -->
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.055"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="0.9 0.4 0.1 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Joint 2: Shoulder Pitch (-Y axis matches standard D-H upward pitch) -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5708" upper="2.3562" effort="50" velocity="3.0"/>
+  </joint>
+
+  <!-- Link 2: Upper Arm (length = 0.40 m along +X) -->
+  <link name="link2">
+    <visual>
+      <origin xyz="0.20 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.40 0.05 0.05"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.15 0.45 0.85 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Joint 3: Elbow Pitch -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0.40 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.6180" upper="2.6180" effort="50" velocity="3.0"/>
+  </joint>
+
+  <!-- Link 3: Forearm (length = 0.35 m along +X) -->
+  <link name="link3">
+    <visual>
+      <origin xyz="0.175 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.35 0.04 0.04"/>
+      </geometry>
+      <material name="cyan">
+        <color rgba="0.1 0.75 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- End-Effector Frame -->
+  <joint name="ee_joint" type="fixed">
+    <parent link="link3"/>
+    <child link="ee_link"/>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="ee_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.15 0.15 1"/>
+      </material>
+    </visual>
+  </link>
+
+</robot>
