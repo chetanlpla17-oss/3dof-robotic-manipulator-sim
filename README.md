@@ -1,7 +1,7 @@
 # ROBOT-M1: 3-DOF Articulated Robotic Manipulator Simulation
 
 Kinematics modeling, cubic trajectory planning, and 3D autonomous pick-and-place simulation of a 3-DOF articulated robotic manipulator (`ROBOT-M1`), developed during the **Def-Space Autumn Internship Programme 2026** organized by the **Bharat Space Education Research Centre (BSERC)**.
-
+https://github.com/user-attachments/assets/f9577139-dd41-48e0-a4dd-6068b4b45a04
 ## Key Features
 - **Zero-Toolbox MATLAB Implementation:** Runs in standard MATLAB without external robotics toolboxes (`run_robot_m1.m`).
 - **URDF Robot Description:** Complete 3-DOF manipulator geometry, revolute joint limits, and link dimensions defined in `robbot_3dof.urdf` ($d_1 = 0.30\text{ m}$, $a_2 = 0.40\text{ m}$, $a_3 = 0.35\text{ m}$).
