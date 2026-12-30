@@ -4,7 +4,7 @@ Kinematics modeling, cubic trajectory planning, and 3D autonomous pick-and-place
 
 ## Simulation Demo
 
-https://github.com/user-attachments/assets/f9577139-dd41-48e0-a4dd-6068b4b45a04
+https://github.com/user-attachments/assets/f6975299-0287-4778-9b8e-e4db9845bd21
 
 ## Key Features
 - **Zero-Toolbox MATLAB Implementation:** Runs in standard MATLAB without external robotics toolboxes (`run_robot_m1.m`).
